@@ -22,7 +22,7 @@ def to_amount(text):
     """Money text -> float, or None for blanks, junk and negatives. '₹1,234.50' -> 1234.5"""
     if text is None:
         return None
-    s = str(text).replace("Rs.", "").replace(",", "").strip()
+    s = str(text).replace("Rs.", "").replace("₹", "").replace(",", "").strip()
     if s in ("", "NA", "N/A"):
         return None
     try:
