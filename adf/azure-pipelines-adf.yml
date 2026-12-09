@@ -1,0 +1,55 @@
+# ADF release: deploy the ARM template that "Publish" writes to the adf_publish branch
+# into another factory (e.g. Test or Prod). Demo/reference only.
+trigger:
+  branches:
+    include: [adf_publish]
+
+pool:
+  vmImage: windows-latest
+
+variables:
+  azureSubscription: "sc-urbancart"            # service connection name (Project settings → Service connections)
+  resourceGroup: "rg-urbancart-prod"
+  targetFactory: "adf-urbancart-prod"
+  sourceFactory: "adf-urbancart-dev"           # folder name inside adf_publish
+
+steps:
+  - checkout: self
+
+  - task: AzurePowerShell@5                      # stop triggers before deploying (Microsoft's pre/post script)
+    displayName: Stop triggers
+    inputs:
+      azureSubscription: $(azureSubscription)
+      ScriptType: FilePath
+      ScriptPath: $(Build.SourcesDirectory)/$(sourceFactory)/PrePostDeploymentScript.Ver2.ps1
+      ScriptArguments: >-
+        -armTemplate "$(Build.SourcesDirectory)/$(sourceFactory)/ARMTemplateForFactory.json"
+        -ResourceGroupName $(resourceGroup) -DataFactoryName $(targetFactory)
+        -predeployment $true -deleteDeployment $false
+      azurePowerShellVersion: LatestVersion
+
+  - task: AzureResourceManagerTemplateDeployment@3
+    displayName: Deploy ARM template
+    inputs:
+      deploymentScope: Resource Group
+      azureResourceManagerConnection: $(azureSubscription)
+      action: Create Or Update Resource Group
+      resourceGroupName: $(resourceGroup)
+      location: Central India
+      templateLocation: Linked artifact
+      csmFile: $(Build.SourcesDirectory)/$(sourceFactory)/ARMTemplateForFactory.json
+      csmParametersFile: $(Build.SourcesDirectory)/$(sourceFactory)/ARMTemplateParametersForFactory.json
+      overrideParameters: -factoryName $(targetFactory)
+      deploymentMode: Incremental
+
+  - task: AzurePowerShell@5                      # start triggers again, clean up deleted objects
+    displayName: Start triggers
+    inputs:
+      azureSubscription: $(azureSubscription)
+      ScriptType: FilePath
+      ScriptPath: $(Build.SourcesDirectory)/$(sourceFactory)/PrePostDeploymentScript.Ver2.ps1
+      ScriptArguments: >-
+        -armTemplate "$(Build.SourcesDirectory)/$(sourceFactory)/ARMTemplateForFactory.json"
+        -ResourceGroupName $(resourceGroup) -DataFactoryName $(targetFactory)
+        -predeployment $false -deleteDeployment $true
+      azurePowerShellVersion: LatestVersion
