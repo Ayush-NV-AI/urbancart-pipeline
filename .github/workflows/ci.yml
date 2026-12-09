@@ -1,0 +1,44 @@
+# CI for the UrbanCart pipeline: runs on every pull request and every push to main.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:            # adds a "Run workflow" button in the Actions tab
+
+jobs:
+  test:                         # this job name is the "status check" you require in branch protection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m pytest -q
+
+      - name: Run the pipeline end to end (smoke test)
+        run: PYTHONPATH=src python -m urbancart.pipeline pipeline.json
+
+      - name: Check a secret is available (never print it)
+        env:
+          URBANCART_API_KEY: ${{ secrets.URBANCART_API_KEY }}
+        run: |
+          if [ -n "$URBANCART_API_KEY" ]; then echo "API key is set (value hidden)"; else echo "API key not set yet (optional step)"; fi
+
+      - name: Keep the run report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: run-report
+          path: run_report.json
+          if-no-files-found: ignore
