@@ -26,7 +26,7 @@ def test_to_amount(raw, expected):
 
 
 @pytest.mark.parametrize("code, region", [("BLR01", "South"), ("DEL01", "North"), ("KOL01", "East"),
-                                          ("MUM01", "West"), (" kol01 ", "East")])
+                                          ("AHM01", "West"), ("MUM01", "West"), (" kol01 ", "East")])
 def test_store_region(code, region):
     assert store_region(code) == region
 
