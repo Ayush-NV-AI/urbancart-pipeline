@@ -1,0 +1,74 @@
+# Azure Pipelines: the same CI, plus deployment stages with environments and approvals.
+# Build on every PR and push to main; deploy only from main.
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest        # Microsoft-hosted agent (needs the free parallel-job grant on new orgs)
+
+variables:
+  pythonVersion: "3.12"
+
+stages:
+  - stage: Build
+    displayName: Build and test
+    jobs:
+      - job: Test
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(pythonVersion)
+          - script: pip install -r requirements.txt
+            displayName: Install dependencies
+          - script: python -m pytest -q --junitxml=test-results.xml
+            displayName: Unit tests
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFiles: test-results.xml
+              testRunTitle: UrbanCart unit tests
+          - script: PYTHONPATH=src python -m urbancart.pipeline pipeline.json
+            displayName: Run the pipeline end to end
+          - task: CopyFiles@2
+            inputs:
+              Contents: |
+                src/**
+                pipeline.json
+                requirements.txt
+              TargetFolder: $(Build.ArtifactStagingDirectory)
+          - publish: $(Build.ArtifactStagingDirectory)
+            artifact: urbancart
+
+  - stage: DeployDev
+    displayName: Deploy to Dev
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: Dev
+        environment: urbancart-dev          # created automatically on first run
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Deploying build $(Build.BuildNumber) to DEV"
+                - script: ls $(Pipeline.Workspace)/urbancart
+
+  - stage: DeployProd
+    displayName: Deploy to Prod
+    dependsOn: DeployDev
+    variables:
+      - group: urbancart-prod               # Library → variable group (secrets can come from Key Vault)
+    jobs:
+      - deployment: Prod
+        environment: urbancart-prod         # add an Approval check on this environment in the UI
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Deploying build $(Build.BuildNumber) to PROD"
+                - script: |
+                    if [ -n "$(URBANCART_API_KEY)" ]; then echo "secret available (hidden)"; fi

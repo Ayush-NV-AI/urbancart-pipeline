@@ -1,0 +1,15 @@
+{
+  "db": "output/urbancart.db",
+  "tasks": {
+    "load_orders":   {"type": "csv_folder", "folder": "data/sample/orders", "table": "orders", "depends_on": []},
+    "load_products": {"type": "csv_file", "path": "data/sample/products.csv", "table": "products", "depends_on": []},
+    "daily_store_sales": {
+      "type": "sql", "table": "daily_store_sales", "depends_on": ["load_orders"],
+      "sql": "SELECT substr(OrderTimestamp, 1, 10) AS OrderDate, StoreCode, COUNT(*) AS Orders, SUM(Quantity * UnitPrice) AS Revenue FROM orders GROUP BY 1, 2"
+    },
+    "category_sales": {
+      "type": "sql", "table": "category_sales", "depends_on": ["load_orders", "load_products"],
+      "sql": "SELECT p.Category, SUM(o.Quantity * o.UnitPrice) AS Revenue FROM orders o JOIN products p USING (ProductID) GROUP BY p.Category"
+    }
+  }
+}
