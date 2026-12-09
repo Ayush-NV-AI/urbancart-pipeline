@@ -2,7 +2,7 @@
 import re
 
 STORE_REGION = {"BLR": "South", "CHN": "South", "HYD": "South", "DEL": "North",
-                "KOL": "East", "MUM": "West", "PUN": "West"}
+                "KOL": "East", "MUM": "West", "PUN": "West", "AHM": "West"}
 
 
 def clean_region(text):
