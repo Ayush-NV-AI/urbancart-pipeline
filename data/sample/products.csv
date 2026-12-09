@@ -1,0 +1,52 @@
+ProductID,SKU,ProductName,Category,ListPrice,IsActive
+1,SKU-00001,Nova USB-C Charger,Electronics,3049,Y
+13,SKU-00013,Orbit Bluetooth Speaker,Electronics,2299,N
+19,SKU-00019,Sangam Steel Bottle,Home,1939,Y
+23,SKU-00023,Zenith Cotton Kurta,Fashion,1909,N
+24,SKU-00024,Tejas Power Bank,Electronics,5469,Y
+25,SKU-00025,Kavi Denim Jacket,Fashion,1679,Y
+31,SKU-00031,Pixel Backpack,Fashion,2699,N
+34,SKU-00034,Zenith Wireless Earbuds,Electronics,2909,Y
+35,SKU-00035,Zenith Sunglasses,Fashion,1179,N
+36,SKU-00036,Orbit Wall Clock,Home,2349,N
+41,SKU-00041,Orbit Cold-pressed Oil 1L,Grocery,649,Y
+50,SKU-00050,Zenith Dry Fruits Mix,Grocery,389,Y
+55,SKU-00055,Kavi USB-C Charger,Electronics,2019,Y
+58,SKU-00058,Tejas Data Engineering Basics,Books,949,Y
+59,SKU-00059,Zenith Running Shoes,Fashion,3049,Y
+63,SKU-00063,Tejas Cotton Bedsheet,Home,1899,N
+66,SKU-00066,Orbit Filter Coffee 500g,Grocery,469,Y
+69,SKU-00069,Orbit Non-stick Pan,Home,259,Y
+70,SKU-00070,Kavi Cold-pressed Oil 1L,Grocery,289,Y
+72,SKU-00072,Tejas Denim Jacket,Fashion,1119,Y
+73,SKU-00073,Urban Cold-pressed Oil 1L,Grocery,1139,Y
+87,SKU-00087,Kavi USB-C Charger,Electronics,2869,Y
+88,SKU-00088,Nova Steel Bottle,Home,759,N
+89,SKU-00089,Zenith Cloud 101,Books,559,Y
+94,SKU-00094,Sangam SQL Pocket Guide,Books,809,N
+99,SKU-00099,Zenith Non-stick Pan,Home,1139,N
+103,SKU-00103,Kavi Cloud 101,Books,409,N
+110,SKU-00110,Nova Laptop Stand,Electronics,2859,Y
+114,SKU-00114,Zenith Cotton Bedsheet,Home,2419,Y
+118,SKU-00118,Pixel Backpack,Fashion,1669,Y
+120,SKU-00120,Orbit Masala Tea 250g,Grocery,309,Y
+121,SKU-00121,Sangam Cloud 101,Books,579,Y
+126,SKU-00126,Tejas Sunglasses,Fashion,339,Y
+128,SKU-00128,Sangam Masala Tea 250g,Grocery,1049,Y
+130,SKU-00130,Urban Cloud 101,Books,659,Y
+137,SKU-00137,Nova USB-C Charger,Electronics,7219,Y
+146,SKU-00146,Zenith SQL Pocket Guide,Books,719,Y
+147,SKU-00147,Orbit Bluetooth Speaker,Electronics,2399,Y
+154,SKU-00154,Tejas Dry Fruits Mix,Grocery,749,N
+163,SKU-00163,Nova Spark in Practice,Books,599,Y
+169,SKU-00169,Sangam Wall Clock,Home,869,Y
+170,SKU-00170,Sangam Masala Tea 250g,Grocery,389,Y
+172,SKU-00172,Tejas Webcam HD,Electronics,3929,Y
+175,SKU-00175,Pixel Cloud 101,Books,949,Y
+177,SKU-00177,Urban Mechanical Keyboard,Electronics,7289,N
+179,SKU-00179,Urban Data Engineering Basics,Books,899,N
+182,SKU-00182,Pixel Backpack,Fashion,599,Y
+193,SKU-00193,Sangam Laptop Stand,Electronics,9889,Y
+194,SKU-00194,Tejas Masala Tea 250g,Grocery,1109,Y
+196,SKU-00196,Tejas Python Crash Notes,Books,269,N
+200,SKU-00200,Zenith Wall Clock,Home,1689,Y
